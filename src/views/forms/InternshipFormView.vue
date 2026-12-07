@@ -116,11 +116,9 @@ function requiredValues() {
     formData.student.code,
     formData.internship.companyName,
     formData.internship.address,
-    formData.internship.postalCode,
     formData.internship.course,
     formData.internship.duration,
     formData.internship.instructor,
-    formData.internship.department,
   ];
 }
 
@@ -204,7 +202,7 @@ const disciplinaryCaseValue = computed({
         autocomplete="off"
       />
     </MobileField>
-    <MobileField label="دپارتمان / واحد" for="m-department" required>
+    <MobileField label="دپارتمان / واحد" for="m-department">
       <Input
         id="m-department"
         v-model="formData.internship.department"
@@ -221,7 +219,7 @@ const disciplinaryCaseValue = computed({
         placeholder="آدرس را اینجا وارد کنید..."
       />
     </MobileField>
-    <MobileField label="کدپستی" for="m-postal" required>
+    <MobileField label="کدپستی" for="m-postal">
       <Input
         id="m-postal"
         v-model="formData.internship.postalCode"
@@ -426,7 +424,6 @@ const disciplinaryCaseValue = computed({
           <Input
             v-if="!showStatic"
             v-model="formData.internship.postalCode"
-            required
             :highlight="isEditMode"
             class="input"
             placeholder="کد پستی"
@@ -441,7 +438,6 @@ const disciplinaryCaseValue = computed({
           <Input
             v-if="!showStatic"
             v-model="formData.internship.department"
-            required
             :highlight="isEditMode"
             class="input"
             placeholder="دپارتمان / واحد"
